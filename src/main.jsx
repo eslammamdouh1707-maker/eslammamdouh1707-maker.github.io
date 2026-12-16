@@ -284,7 +284,9 @@ function App() {
         </section>
 
         <section className="section wrap about" id="about">
-          <div className="section-label">01 / {t('ABOUT', 'نبذة عني')}</div>
+          <div className="section-label">
+            01 / {t('ABOUT', 'نبذة عني')}
+          </div>
 
           <div className="about-grid">
             <h2>
@@ -310,8 +312,23 @@ function App() {
               </p>
 
               <a className="textlink" href="#expertise">
-                {t('Discover my expertise', 'اكتشف تخصصاتي')} <ArrowUpRight size={16} />
+                {t('Discover my expertise', 'اكتشف تخصصاتي')}
+                <ArrowUpRight size={16} />
               </a>
+            </div>
+          </div>
+
+          <div className="about-visual">
+            <img
+              src="/images/about-workspace.webp"
+              alt="Eslam Mamdouh digital marketing workspace"
+              loading="lazy"
+            />
+
+            <div className="about-visual-caption">
+              <span>STRATEGY</span>
+              <span>CREATIVITY</span>
+              <span>PERFORMANCE</span>
             </div>
           </div>
         </section>
