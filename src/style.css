@@ -1352,3 +1352,18 @@ button:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+/* Improve service card image brightness */
+.service-photo {
+  opacity: 1 !important;
+  filter: brightness(1.2) saturate(1.12) !important;
+}
+
+.service-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 15, 22, 0.48) 0%,
+    rgba(5, 15, 22, 0.28) 55%,
+    rgba(5, 15, 22, 0.12) 100%
+  ) !important;
+}
