@@ -1367,3 +1367,66 @@ button:focus-visible {
     rgba(5, 15, 22, 0.12) 100%
   ) !important;
 }
+
+/* About section - premium workspace image */
+.about-visual {
+  position: relative;
+  width: 100%;
+  margin-top: 64px;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(0, 224, 198, 0.2);
+  border-radius: 22px;
+  background: #0b121b;
+}
+
+.about-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.95) saturate(1.08);
+}
+
+.about-visual-caption {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about-visual-caption span {
+  padding: 10px 16px;
+  border: 1px solid rgba(0, 224, 198, 0.3);
+  border-radius: 30px;
+  background: rgba(7, 19, 27, 0.78);
+  color: #00e0c6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 768px) {
+  .about-visual {
+    margin-top: 36px;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+  }
+
+  .about-visual-caption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    gap: 6px;
+  }
+
+  .about-visual-caption span {
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+}
