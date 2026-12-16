@@ -262,7 +262,7 @@ function App() {
           <div className="hero-visual">
             <div className="visual-glow" />
             <div className="portrait-frame">
-              <img src="/images/eslam-portrait.webp" alt="Eslam Mamdouh" />
+              <img src="/images/eslam-portrait.png" alt="Eslam Mamdouh" />
             </div>
             <div className="float-card">
               <span className="float-icon"><Sparkles size={17} /></span>
