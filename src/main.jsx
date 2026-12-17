@@ -223,44 +223,53 @@ function App() {
             </div>
           </div>
 
-          <div className="hero-visual">
+          {/* PERSONAL PORTRAIT HERO */}
+          <div className="hero-visual hero-portrait-visual">
             <div className="visual-glow" />
 
-            {/* Portfolio cover: keep the complete artwork visible without cropping. */}
+            <div className="portrait-aura" />
+
             <div
-              className="portrait-frame hero-cover-frame"
+              className="portrait-frame hero-person-frame"
               style={{
                 width: '100%',
-                maxWidth: '680px',
-                height: 'auto',
-                aspectRatio: 'auto',
-                borderRadius: '22px',
+                maxWidth: '560px',
+                height: 'min(620px, 48vw)',
+                minHeight: '420px',
+                border: 'none',
+                borderRadius: '0',
                 overflow: 'hidden',
-                background: '#0b121b',
-                boxShadow: '0 24px 70px rgba(0, 0, 0, 0.32)'
+                background: 'transparent',
+                boxShadow: 'none',
+                position: 'relative',
+                zIndex: 2
               }}
             >
               <img
-                src="/images/portfolio-cover.webp"
-                alt="Eslam Mamdouh — Digital Marketing portfolio cover"
+                className="hero-person-image"
+                src="/images/eslam-portrait.png"
+                alt="Eslam Mamdouh — Digital Marketing Strategist and Media Buyer"
                 style={{
                   display: 'block',
                   width: '100%',
-                  height: 'auto',
+                  height: '100%',
                   objectFit: 'contain',
-                  borderRadius: '22px'
+                  objectPosition: 'center bottom',
+                  border: 'none',
+                  borderRadius: '0',
+                  background: 'transparent'
                 }}
               />
             </div>
 
             <div className="float-card">
               <span className="float-icon">
-                <Sparkles size={17} />
+                <ChartNoAxesCombined size={19} />
               </span>
 
               <div>
-                <b>{t('Strategy meets creativity', 'الاستراتيجية تلتقي بالإبداع')}</b>
-                <small>{t('From idea to execution', 'من الفكرة إلى التنفيذ')}</small>
+                <b>{t('Performance Marketing', 'التسويق بالأداء')}</b>
+                <small>{t('Strategy · Execution · Growth', 'استراتيجية · تنفيذ · نمو')}</small>
               </div>
             </div>
 
