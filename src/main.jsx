@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import {
   ArrowUpRight, Menu, X, Target, Megaphone, Camera, Palette,
   ChartNoAxesCombined, Mail, Phone, Globe2, Sparkles, Users,
-  TrendingUp, Eye, MessageCircle
+  TrendingUp, Eye
 } from 'lucide-react';
 import './style.css';
 
@@ -118,57 +118,54 @@ const services = [
   }
 ];
 
+// Campaign results: campaign names are intentionally hidden.
 const campaigns = [
   {
-    name: 'Easy Furniture — AD table Mika',
-    arName: 'إيزي فيرنتشر — حملة AD table Mika',
     result: '5,243',
     cost: 'EGP 1.15',
     spend: 'EGP 6,019.94',
     type: 'Messaging conversations',
-    arType: 'محادثات مراسلة'
+    arType: 'محادثات مراسلة',
+    image: '/images/campaign-01.webp'
   },
   {
-    name: 'Facebook AD Mayo',
-    arName: 'حملة مايو على فيسبوك',
     result: '3,302',
     cost: 'EGP 2.28',
     spend: 'EGP 7,524.08',
     type: 'Messaging conversations',
-    arType: 'محادثات مراسلة'
+    arType: 'محادثات مراسلة',
+    image: '/images/campaign-02.webp'
   },
   {
-    name: 'Sales Easy Furniture Insta',
-    arName: 'حملة مبيعات إيزي فيرنتشر إنستجرام',
-    result: '963',
-    cost: 'EGP 3.27',
-    spend: 'EGP 3,148.48',
-    type: 'Messaging conversations',
-    arType: 'محادثات مراسلة'
-  },
-  {
-    name: 'Easy Video Ramadan',
-    arName: 'حملة فيديو إيزي رمضان',
     result: '970',
     cost: 'EGP 2.06',
     spend: 'EGP 1,998.15',
     type: 'Messaging conversations',
-    arType: 'محادثات مراسلة'
+    arType: 'محادثات مراسلة',
+    image: '/images/campaign-03.webp'
   },
   {
-    name: 'Instagram World 14/6',
-    arName: 'حملة Instagram World',
+    result: '963',
+    cost: 'EGP 3.27',
+    spend: 'EGP 3,148.48',
+    type: 'Messaging conversations',
+    arType: 'محادثات مراسلة',
+    image: '/images/campaign-04.webp'
+  },
+  {
     result: '868',
     cost: 'EGP 2.07',
     spend: 'EGP 1,796.29',
     type: 'Messaging conversations',
-    arType: 'محادثات مراسلة'
+    arType: 'محادثات مراسلة',
+    image: '/images/campaign-05.webp'
   }
 ];
 
 function App() {
   const [lang, setLang] = useState('en');
   const [open, setOpen] = useState(false);
+
   const ar = lang === 'ar';
   const t = (en, ara) => ar ? ara : en;
 
@@ -193,7 +190,10 @@ function App() {
         </nav>
 
         <div className="navright">
-          <button className="lang" onClick={() => setLang(ar ? 'en' : 'ar')}>
+          <button
+            className="lang"
+            onClick={() => setLang(ar ? 'en' : 'ar')}
+          >
             <Globe2 size={15} />
             {ar ? 'EN' : 'عربي'}
           </button>
@@ -202,18 +202,26 @@ function App() {
             {t("Let's talk", 'لنتحدث')} <ArrowUpRight size={15} />
           </a>
 
-          <button className="menubtn" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+          <button
+            className="menubtn"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
             {open ? <X /> : <Menu />}
           </button>
         </div>
       </header>
 
       <main>
+        {/* HERO */}
         <section className="hero wrap" id="home">
           <div className="hero-copy">
             <div className="eyebrow">
               <span className="pulse" />
-              {t('INDEPENDENT DIGITAL MARKETING PROFESSIONAL', 'متخصص مستقل في التسويق الرقمي')}
+              {t(
+                'INDEPENDENT DIGITAL MARKETING PROFESSIONAL',
+                'متخصص مستقل في التسويق الرقمي'
+              )}
             </div>
 
             <h1>
@@ -231,8 +239,10 @@ function App() {
 
             <div className="actions">
               <a className="btn primary" href="#work">
-                {t('Explore my work', 'استكشف أعمالي')} <ArrowUpRight size={17} />
+                {t('Explore my work', 'استكشف أعمالي')}
+                <ArrowUpRight size={17} />
               </a>
+
               <a className="btn ghost" href="#contact">
                 {t('Get in touch', 'تواصل معي')}
               </a>
@@ -263,34 +273,49 @@ function App() {
             <div className="portrait-frame">
               <img src="/images/eslam-portrait.png" alt="Eslam Mamdouh" />
             </div>
+
             <div className="float-card">
-              <span className="float-icon"><Sparkles size={17} /></span>
+              <span className="float-icon">
+                <Sparkles size={17} />
+              </span>
               <div>
                 <b>{t('Strategy meets creativity', 'الاستراتيجية تلتقي بالإبداع')}</b>
                 <small>{t('From idea to execution', 'من الفكرة إلى التنفيذ')}</small>
               </div>
             </div>
-            <div className="vertical-note">ESLAM MAMDOUH · DIGITAL GROWTH</div>
+
+            <div className="vertical-note">
+              ESLAM MAMDOUH · DIGITAL GROWTH
+            </div>
           </div>
         </section>
 
+        {/* MARQUEE */}
         <section className="marquee">
           <div>
-            {['STRATEGY', 'CREATIVITY', 'PERFORMANCE', 'GROWTH', 'STRATEGY', 'CREATIVITY', 'PERFORMANCE', 'GROWTH'].map((x, i) => (
+            {[
+              'STRATEGY', 'CREATIVITY', 'PERFORMANCE', 'GROWTH',
+              'STRATEGY', 'CREATIVITY', 'PERFORMANCE', 'GROWTH'
+            ].map((x, i) => (
               <span key={i}>{x}<i>✳</i></span>
             ))}
           </div>
         </section>
 
+        {/* EXPERTISE */}
         <section className="section expertise" id="expertise">
           <div className="wrap">
-            <div className="section-label">02 / {t('WHAT I DO', 'ماذا أقدم')}</div>
+            <div className="section-label">
+              02 / {t('WHAT I DO', 'ماذا أقدم')}
+            </div>
 
             <div className="section-head">
               <h2>
                 {t('One connected approach.', 'منظومة واحدة متكاملة.')}
                 <br />
-                <em>{t('From strategy to results.', 'من الاستراتيجية إلى النتائج.')}</em>
+                <em>
+                  {t('From strategy to results.', 'من الاستراتيجية إلى النتائج.')}
+                </em>
               </h2>
 
               <p>
@@ -304,7 +329,12 @@ function App() {
             <div className="service-grid service-grid-visual">
               {services.map(({ Icon, title, arTitle, desc, arDesc, image }, i) => (
                 <article className="service service-visual" key={title}>
-                  <img className="service-photo" src={image} alt="" loading="lazy" />
+                  <img
+                    className="service-photo"
+                    src={image}
+                    alt={title}
+                    loading="lazy"
+                  />
                   <div className="service-shade" />
 
                   <div className="service-content">
@@ -312,6 +342,7 @@ function App() {
                       <span>0{i + 1}</span>
                       <Icon size={22} />
                     </div>
+
                     <h3>{t(title, arTitle)}</h3>
                     <p>{t(desc, arDesc)}</p>
                   </div>
@@ -323,8 +354,11 @@ function App() {
           </div>
         </section>
 
+        {/* CAMPAIGN RESULTS */}
         <section className="section wrap results" id="results">
-          <div className="section-label">03 / {t('CAMPAIGN RESULTS', 'نتائج الحملات')}</div>
+          <div className="section-label">
+            03 / {t('CAMPAIGN RESULTS', 'نتائج الحملات')}
+          </div>
 
           <div className="section-head">
             <h2>
@@ -335,49 +369,85 @@ function App() {
 
             <p>
               {t(
-                'Selected results from the Meta Ads Manager screenshots supplied for this portfolio.',
-                'مجموعة مختارة من النتائج الظاهرة في لقطات مدير إعلانات Meta المقدمة لهذا الموقع.'
+                'Selected results from real advertising campaigns managed across different industries.',
+                'مجموعة مختارة من نتائج حملات إعلانية حقيقية في مجالات مختلفة.'
               )}
             </p>
           </div>
 
           <div className="account-stats">
             <div className="account-stat">
-              <span><TrendingUp size={18} />{t('Total ad spend', 'إجمالي الإنفاق الإعلاني')}</span>
+              <span>
+                <TrendingUp size={18} />
+                {t('Total ad spend', 'إجمالي الإنفاق الإعلاني')}
+              </span>
               <strong>EGP 315,839.55</strong>
             </div>
 
             <div className="account-stat">
-              <span><Eye size={18} />{t('Impressions', 'مرات الظهور')}</span>
+              <span>
+                <Eye size={18} />
+                {t('Impressions', 'مرات الظهور')}
+              </span>
               <strong>6,878,844</strong>
             </div>
 
             <div className="account-stat">
-              <span><Users size={18} />{t('Reach', 'الوصول')}</span>
+              <span>
+                <Users size={18} />
+                {t('Reach', 'الوصول')}
+              </span>
               <strong>2,718,990</strong>
             </div>
           </div>
 
           <div className="campaign-grid">
             {campaigns.map((campaign, i) => (
-              <article className="campaign-card" key={campaign.name}>
-                <div className="campaign-card-top">
-                  <span>0{i + 1}</span>
-                  <MessageCircle size={19} />
+              <article
+                className="campaign-card campaign-card-visual"
+                key={`${campaign.result}-${i}`}
+              >
+                <div className="campaign-image-wrap">
+                  <img
+                    className="campaign-image"
+                    src={campaign.image}
+                    alt={t(
+                      `Campaign creative ${i + 1}`,
+                      `تصميم إعلاني ${i + 1}`
+                    )}
+                    loading="lazy"
+                  />
+
+                  <span className="campaign-image-index">
+                    0{i + 1}
+                  </span>
+
+                  <span className="campaign-image-tag">
+                    {t('PERFORMANCE', 'الأداء')}
+                  </span>
                 </div>
 
-                <h3>{t(campaign.name, campaign.arName)}</h3>
-                <strong className="campaign-result">{campaign.result}</strong>
-                <span className="campaign-type">{t(campaign.type, campaign.arType)}</span>
+                <div className="campaign-card-body">
+                  <div className="campaign-result-row">
+                    <strong className="campaign-result">
+                      {campaign.result}
+                    </strong>
 
-                <div className="campaign-details">
-                  <div>
-                    <b>{campaign.cost}</b>
-                    <small>{t('Cost per result', 'تكلفة النتيجة')}</small>
+                    <span className="campaign-type">
+                      {t(campaign.type, campaign.arType)}
+                    </span>
                   </div>
-                  <div>
-                    <b>{campaign.spend}</b>
-                    <small>{t('Amount spent', 'المبلغ المنفق')}</small>
+
+                  <div className="campaign-details">
+                    <div>
+                      <b>{campaign.cost}</b>
+                      <small>{t('Cost per result', 'تكلفة النتيجة')}</small>
+                    </div>
+
+                    <div>
+                      <b>{campaign.spend}</b>
+                      <small>{t('Amount spent', 'المبلغ المنفق')}</small>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -392,8 +462,11 @@ function App() {
           </p>
         </section>
 
+        {/* SELECTED WORK */}
         <section className="section wrap work" id="work">
-          <div className="section-label">04 / {t('SELECTED WORK', 'نماذج من الأعمال')}</div>
+          <div className="section-label">
+            04 / {t('SELECTED WORK', 'نماذج من الأعمال')}
+          </div>
 
           <div className="section-head">
             <h2>
@@ -416,7 +489,9 @@ function App() {
                 <a className="project-image" href="#contact">
                   <img src={p.img} alt={p.name} loading="lazy" />
                   <span className="project-index">0{i + 1}</span>
-                  <span className="project-open"><ArrowUpRight /></span>
+                  <span className="project-open">
+                    <ArrowUpRight />
+                  </span>
                 </a>
 
                 <div className="project-info">
@@ -431,12 +506,18 @@ function App() {
           </div>
         </section>
 
+        {/* CONTACT */}
         <section className="section wrap contact" id="contact">
-          <div className="section-label">05 / {t('CONTACT', 'تواصل')}</div>
+          <div className="section-label">
+            05 / {t('CONTACT', 'تواصل')}
+          </div>
 
           <div className="contact-box">
             <div>
-              <h2>{t("Let's build something that grows.", 'خلينا نبني حاجة تكبر.')}</h2>
+              <h2>
+                {t("Let's build something that grows.", 'خلينا نبني حاجة تكبر.')}
+              </h2>
+
               <p>
                 {t(
                   'Have a business to grow or a project in mind? Let’s talk.',
@@ -447,21 +528,37 @@ function App() {
 
             <div className="contact-links">
               <a href="mailto:eslammamdouh1707@gmail.com">
-                <Mail /> eslammamdouh1707@gmail.com <ArrowUpRight />
+                <Mail />
+                eslammamdouh1707@gmail.com
+                <ArrowUpRight />
               </a>
 
-              <a href="https://wa.me/201110167731" target="_blank" rel="noreferrer">
-                <Phone /> +20 111 016 7731 <ArrowUpRight />
+              <a
+                href="https://wa.me/201110167731"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Phone />
+                +20 111 016 7731
+                <ArrowUpRight />
               </a>
             </div>
           </div>
         </section>
       </main>
 
+      {/* FOOTER */}
       <footer className="footer wrap">
         <a className="brand" href="#home">EM<span>.</span></a>
-        <span>© {new Date().getFullYear()} Eslam Mamdouh. {t('All rights reserved.', 'جميع الحقوق محفوظة.')}</span>
-        <a href="#home">{t('Back to top ↑', 'للأعلى ↑')}</a>
+
+        <span>
+          © {new Date().getFullYear()} Eslam Mamdouh.{' '}
+          {t('All rights reserved.', 'جميع الحقوق محفوظة.')}
+        </span>
+
+        <a href="#home">
+          {t('Back to top ↑', 'للأعلى ↑')}
+        </a>
       </footer>
     </div>
   );
