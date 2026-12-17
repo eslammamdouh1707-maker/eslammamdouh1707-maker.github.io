@@ -226,23 +226,24 @@ function App() {
           {/* PERSONAL PORTRAIT HERO */}
           <div className="hero-visual hero-portrait-visual">
             <div className="visual-glow" />
-
             <div className="portrait-aura" />
 
+            {/* ARCH PORTRAIT FRAME */}
             <div
               className="portrait-frame hero-person-frame"
               style={{
                 width: '100%',
-                maxWidth: '560px',
-                height: 'min(620px, 48vw)',
-                minHeight: '420px',
-                border: 'none',
-                borderRadius: '0',
+                maxWidth: '520px',
+                height: 'clamp(460px, 48vw, 620px)',
+                minHeight: '0',
+                border: '1px solid rgba(0, 224, 198, 0.32)',
+                borderRadius: '260px 260px 30px 30px',
                 overflow: 'hidden',
-                background: 'transparent',
-                boxShadow: 'none',
+                background: 'rgba(11, 18, 27, 0.25)',
+                boxShadow: '0 0 45px rgba(0, 224, 198, 0.08)',
                 position: 'relative',
-                zIndex: 2
+                zIndex: 2,
+                flexShrink: 0
               }}
             >
               <img
@@ -253,8 +254,8 @@ function App() {
                   display: 'block',
                   width: '100%',
                   height: '100%',
-                  objectFit: 'contain',
-                  objectPosition: 'center bottom',
+                  objectFit: 'cover',
+                  objectPosition: 'center 18%',
                   border: 'none',
                   borderRadius: '0',
                   background: 'transparent'
