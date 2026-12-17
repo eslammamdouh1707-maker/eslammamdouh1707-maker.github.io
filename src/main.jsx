@@ -226,8 +226,31 @@ function App() {
           <div className="hero-visual">
             <div className="visual-glow" />
 
-            <div className="portrait-frame">
-              <img src="/images/eslam-portrait.png" alt="Eslam Mamdouh" />
+            {/* Portfolio cover: keep the complete artwork visible without cropping. */}
+            <div
+              className="portrait-frame hero-cover-frame"
+              style={{
+                width: '100%',
+                maxWidth: '680px',
+                height: 'auto',
+                aspectRatio: 'auto',
+                borderRadius: '22px',
+                overflow: 'hidden',
+                background: '#0b121b',
+                boxShadow: '0 24px 70px rgba(0, 0, 0, 0.32)'
+              }}
+            >
+              <img
+                src="/images/portfolio-cover.webp"
+                alt="Eslam Mamdouh — Digital Marketing portfolio cover"
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  height: 'auto',
+                  objectFit: 'contain',
+                  borderRadius: '22px'
+                }}
+              />
             </div>
 
             <div className="float-card">
