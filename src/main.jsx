@@ -173,7 +173,6 @@ function App() {
   const t = (en, ara) => ar ? ara : en;
 
   const nav = [
-    ['about', t('About', 'نبذة عني')],
     ['expertise', t('Expertise', 'التخصصات')],
     ['results', t('Results', 'النتائج')],
     ['work', t('Selected Work', 'الأعمال')],
@@ -280,56 +279,6 @@ function App() {
             {['STRATEGY', 'CREATIVITY', 'PERFORMANCE', 'GROWTH', 'STRATEGY', 'CREATIVITY', 'PERFORMANCE', 'GROWTH'].map((x, i) => (
               <span key={i}>{x}<i>✳</i></span>
             ))}
-          </div>
-        </section>
-
-        <section className="section wrap about" id="about">
-          <div className="section-label">
-            01 / {t('ABOUT', 'نبذة عني')}
-          </div>
-
-          <div className="about-grid">
-            <h2>
-              {t(
-                'Marketing is more than visibility. It is about moving a business forward.',
-                'التسويق مش مجرد ظهور؛ التسويق هو إنك تحرّك البيزنس للأمام.'
-              )}
-            </h2>
-
-            <div>
-              <p>
-                {t(
-                  "I'm Eslam Mamdouh, a digital marketing professional with 9+ years of experience working directly with brands. I bring strategy, creative execution and campaign management together to build marketing that serves real business goals.",
-                  'أنا إسلام ممدوح، متخصص في التسويق الرقمي بخبرة تتجاوز 9 سنوات في العمل المباشر مع العلامات التجارية. أجمع بين الاستراتيجية والتنفيذ الإبداعي وإدارة الحملات لبناء تسويق يخدم أهداف البيزنس.'
-                )}
-              </p>
-
-              <p>
-                {t(
-                  'My work spans campaign planning, graphic design, on-location video shooting, creative team supervision and paid advertising optimization.',
-                  'يشمل عملي تخطيط الحملات، وتصميم الإعلانات، وتصوير الفيديو، والإشراف على فريق المونتاج، وتحسين أداء الإعلانات المدفوعة.'
-                )}
-              </p>
-
-              <a className="textlink" href="#expertise">
-                {t('Discover my expertise', 'اكتشف تخصصاتي')}
-                <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-
-          <div className="about-visual">
-            <img
-              src="/images/about-workspace.webp"
-              alt="Eslam Mamdouh digital marketing workspace"
-              loading="lazy"
-            />
-
-            <div className="about-visual-caption">
-              <span>STRATEGY</span>
-              <span>CREATIVITY</span>
-              <span>PERFORMANCE</span>
-            </div>
           </div>
         </section>
 
