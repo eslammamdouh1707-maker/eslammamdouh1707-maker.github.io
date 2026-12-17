@@ -1960,3 +1960,112 @@ button:focus-visible {
     animation: none;
   }
 }
+
+/* =========================================
+   HERO PORTRAIT FRAME — FRAME ONLY
+   Keep the existing website background unchanged
+========================================= */
+
+.hero-visual {
+  min-height: 500px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-frame {
+  width: min(100%, 420px);
+  height: 500px;
+  aspect-ratio: auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 210px 210px 22px 22px;
+  border: 1px solid rgba(0, 224, 198, 0.32);
+  background: transparent;
+  box-shadow:
+    0 0 0 6px rgba(0, 224, 198, 0.025),
+    0 20px 55px rgba(0, 0, 0, 0.28);
+}
+
+/* Elegant inner frame */
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 200px 200px 14px 14px;
+  pointer-events: none;
+}
+
+/* Keep the original photo unchanged */
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: none;
+  transform: none;
+}
+
+/* Remove only the old image overlays */
+.portrait-frame::after {
+  content: none;
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .hero-visual {
+    min-height: 520px;
+  }
+
+  .portrait-frame {
+    width: min(100%, 420px);
+    max-width: 420px;
+    height: 500px;
+    aspect-ratio: auto;
+    border-radius: 210px 210px 22px 22px;
+  }
+
+  .portrait-frame img {
+    object-fit: cover;
+    object-position: center 18%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-visual {
+    width: 100%;
+    max-width: 390px;
+    min-height: 430px;
+    margin: 0 auto;
+  }
+
+  .portrait-frame {
+    width: min(88%, 340px);
+    max-width: 340px;
+    height: 420px;
+    aspect-ratio: auto;
+    margin: 0 auto;
+    border-radius: 170px 170px 18px 18px;
+  }
+
+  .portrait-frame::before {
+    border-radius: 160px 160px 12px 12px;
+  }
+
+  .portrait-frame img {
+    object-fit: cover;
+    object-position: center 16%;
+  }
+}
+
+@media (max-width: 390px) {
+  .portrait-frame {
+    width: min(88%, 310px);
+    height: 380px;
+  }
+}
