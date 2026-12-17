@@ -2,9 +2,21 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  ArrowUpRight, Menu, X, Target, Megaphone, Camera, Palette,
-  ChartNoAxesCombined, Mail, Phone, Globe2, Sparkles, Users,
-  TrendingUp, Eye
+  ArrowUpRight,
+  Menu,
+  X,
+  Target,
+  Megaphone,
+  Camera,
+  Palette,
+  ChartNoAxesCombined,
+  Mail,
+  Phone,
+  Globe2,
+  Sparkles,
+  Users,
+  TrendingUp,
+  Eye
 } from 'lucide-react';
 import './style.css';
 
@@ -193,14 +205,17 @@ function App() {
                 <b>9+</b>
                 <span>{t('Years of experience', 'سنوات خبرة')}</span>
               </div>
+
               <div>
                 <b>315K+</b>
                 <span>{t('EGP ad spend managed', 'جنيه إنفاق إعلاني مُدار')}</span>
               </div>
+
               <div>
                 <b>6.8M+</b>
                 <span>{t('Impressions', 'مرات ظهور')}</span>
               </div>
+
               <div>
                 <b>2.7M+</b>
                 <span>{t('Reach', 'وصول')}</span>
@@ -210,6 +225,7 @@ function App() {
 
           <div className="hero-visual">
             <div className="visual-glow" />
+
             <div className="portrait-frame">
               <img src="/images/eslam-portrait.png" alt="Eslam Mamdouh" />
             </div>
@@ -218,6 +234,7 @@ function App() {
               <span className="float-icon">
                 <Sparkles size={17} />
               </span>
+
               <div>
                 <b>{t('Strategy meets creativity', 'الاستراتيجية تلتقي بالإبداع')}</b>
                 <small>{t('From idea to execution', 'من الفكرة إلى التنفيذ')}</small>
@@ -234,8 +251,14 @@ function App() {
         <section className="marquee">
           <div>
             {[
-              'STRATEGY', 'CREATIVITY', 'PERFORMANCE', 'GROWTH',
-              'STRATEGY', 'CREATIVITY', 'PERFORMANCE', 'GROWTH'
+              'STRATEGY',
+              'CREATIVITY',
+              'PERFORMANCE',
+              'GROWTH',
+              'STRATEGY',
+              'CREATIVITY',
+              'PERFORMANCE',
+              'GROWTH'
             ].map((x, i) => (
               <span key={i}>{x}<i>✳</i></span>
             ))}
@@ -275,6 +298,7 @@ function App() {
                     alt={title}
                     loading="lazy"
                   />
+
                   <div className="service-shade" />
 
                   <div className="service-content">
@@ -402,43 +426,109 @@ function App() {
           </p>
         </section>
 
-        {/* CONTACT */}
+        {/* PREMIUM CONTACT */}
         <section className="section wrap contact" id="contact">
           <div className="section-label">
-            05 / {t('CONTACT', 'تواصل')}
+            05 / {t('LET’S CONNECT', 'لنتواصل')}
           </div>
 
-          <div className="contact-box">
-            <div>
+          <div className="contact-premium">
+            <div className="contact-main">
+              <div className="contact-availability">
+                <span className="availability-dot"></span>
+                {t(
+                  'AVAILABLE FOR NEW PROJECTS',
+                  'متاح لاستقبال مشاريع جديدة'
+                )}
+              </div>
+
               <h2>
-                {t("Let's build something that grows.", 'خلينا نبني حاجة تكبر.')}
+                {t(
+                  'Have a project in mind?',
+                  'عندك مشروع في بالك؟'
+                )}
+                <br />
+                <em>
+                  {t(
+                    'Let’s make it happen.',
+                    'خلينا نحوله لنجاح حقيقي.'
+                  )}
+                </em>
               </h2>
 
               <p>
                 {t(
-                  'Have a business to grow or a project in mind? Let’s talk.',
-                  'عندك بيزنس محتاج ينمو أو مشروع في بالك؟ خلينا نتكلم.'
+                  'Whether you need a performance marketing strategy, better campaign results or creative direction — let’s talk about your next move.',
+                  'سواء محتاج استراتيجية تسويق، أو نتائج أفضل لحملاتك، أو توجيه إبداعي لمشروعك — خلينا نتكلم عن خطوتك الجاية.'
                 )}
               </p>
-            </div>
-
-            <div className="contact-links">
-              <a href="mailto:eslammamdouh1707@gmail.com">
-                <Mail />
-                eslammamdouh1707@gmail.com
-                <ArrowUpRight />
-              </a>
 
               <a
+                className="contact-primary-btn"
                 href="https://wa.me/201110167731"
                 target="_blank"
                 rel="noreferrer"
               >
-                <Phone />
-                +20 111 016 7731
-                <ArrowUpRight />
+                {t('Start a conversation', 'ابدأ محادثة')}
+                <ArrowUpRight size={19} />
               </a>
             </div>
+
+            <div className="contact-side">
+              <div className="contact-side-heading">
+                <span>{t('GET IN TOUCH', 'تواصل معي')}</span>
+                <span className="contact-side-line"></span>
+              </div>
+
+              <a
+                className="contact-method"
+                href="mailto:eslammamdouh1707@gmail.com"
+              >
+                <span className="contact-method-icon">
+                  <Mail size={21} />
+                </span>
+
+                <span className="contact-method-text">
+                  <small>{t('EMAIL ADDRESS', 'البريد الإلكتروني')}</small>
+                  <strong>eslammamdouh1707@gmail.com</strong>
+                </span>
+
+                <ArrowUpRight
+                  className="contact-method-arrow"
+                  size={19}
+                />
+              </a>
+
+              <a
+                className="contact-method"
+                href="https://wa.me/201110167731"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="contact-method-icon">
+                  <Phone size={21} />
+                </span>
+
+                <span className="contact-method-text">
+                  <small>{t('WHATSAPP', 'واتساب')}</small>
+                  <strong>+20 111 016 7731</strong>
+                </span>
+
+                <ArrowUpRight
+                  className="contact-method-arrow"
+                  size={19}
+                />
+              </a>
+
+              <div className="contact-note">
+                {t(
+                  'Let’s build something meaningful together.',
+                  'خلينا نبني حاجة ليها قيمة وتأثير مع بعض.'
+                )}
+              </div>
+            </div>
+
+            <div className="contact-decoration">EM.</div>
           </div>
         </section>
       </main>
