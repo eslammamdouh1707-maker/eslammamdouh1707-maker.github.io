@@ -8,65 +8,6 @@ import {
 } from 'lucide-react';
 import './style.css';
 
-const projects = [
-  {
-    name: 'Easy Furniture',
-    cat: 'Furniture · Performance Marketing',
-    img: '/images/easy-furniture-video.webp',
-    desc: 'Product-led creative, on-location video shooting and messaging campaign management.',
-    arDesc: 'محتوى إعلاني قائم على عرض المنتج، وتصوير ميداني، وإدارة حملات الرسائل.',
-    tag: 'Featured'
-  },
-  {
-    name: 'Easy Office',
-    cat: 'Office Furniture · Campaigns',
-    img: '/images/easy-office.webp',
-    desc: 'Office furniture campaigns and back-to-school creative assets.',
-    arDesc: 'حملات الأثاث المكتبي وتصميمات إعلانية موسمية.',
-    tag: 'Creative'
-  },
-  {
-    name: 'High Modern Furniture',
-    cat: 'Home & Kitchen · Advertising',
-    img: '/images/high-modern.webp',
-    desc: 'Kitchen offer campaigns, product creatives and paid advertising.',
-    arDesc: 'حملات عروض المطابخ وتصميمات المنتجات والإعلانات المدفوعة.',
-    tag: 'Advertising'
-  },
-  {
-    name: 'DJEEP Paris',
-    cat: 'Consumer Products · Creative Campaigns',
-    img: '/images/djeep-campaign.webp',
-    desc: 'Promotional campaign concepts and product-focused advertising.',
-    arDesc: 'أفكار حملات ترويجية وإعلانات تركز على المنتج.',
-    tag: 'Campaign'
-  },
-  {
-    name: 'Bubbly Waffly',
-    cat: 'Food & Beverage · Social Content',
-    img: '/images/bubbly-waffly.webp',
-    desc: 'Food visuals and social-first promotional content.',
-    arDesc: 'محتوى بصري للأطعمة وحملات ترويجية مناسبة للسوشيال ميديا.',
-    tag: 'Content'
-  },
-  {
-    name: 'Zain Furniture',
-    cat: 'Furniture · Product Content',
-    img: '/images/zain-furniture.webp',
-    desc: 'Product presentation and furniture advertising.',
-    arDesc: 'عرض المنتجات والإعلانات الخاصة بالأثاث.',
-    tag: 'Creative'
-  },
-  {
-    name: 'Chiclet',
-    cat: 'Fashion · Product Marketing',
-    img: '/images/chiclet.webp',
-    desc: 'Fashion product presentation and collection creatives.',
-    arDesc: 'عرض منتجات الموضة وتصميمات المجموعات.',
-    tag: 'Fashion'
-  }
-];
-
 const services = [
   {
     Icon: Target,
@@ -172,7 +113,6 @@ function App() {
   const nav = [
     ['expertise', t('Expertise', 'التخصصات')],
     ['results', t('Results', 'النتائج')],
-    ['work', t('Selected Work', 'الأعمال')],
     ['contact', t('Contact', 'تواصل')]
   ];
 
@@ -238,7 +178,7 @@ function App() {
             </p>
 
             <div className="actions">
-              <a className="btn primary" href="#work">
+              <a className="btn primary" href="#results">
                 {t('Explore my work', 'استكشف أعمالي')}
                 <ArrowUpRight size={17} />
               </a>
@@ -460,50 +400,6 @@ function App() {
               'الأرقام منقولة من لقطات مدير الإعلانات المرسلة. نتائج الرسائل تمثل محادثات وليست عمليات شراء أو مبيعات مؤكدة.'
             )}
           </p>
-        </section>
-
-        {/* SELECTED WORK */}
-        <section className="section wrap work" id="work">
-          <div className="section-label">
-            04 / {t('SELECTED WORK', 'نماذج من الأعمال')}
-          </div>
-
-          <div className="section-head">
-            <h2>
-              {t('Selected projects.', 'مشاريع مختارة.')}
-              <br />
-              <em>{t('Real brands. Real work.', 'علامات حقيقية. وشغل حقيقي.')}</em>
-            </h2>
-
-            <p>
-              {t(
-                'A selection of creative and performance marketing work across different industries.',
-                'مجموعة مختارة من أعمال التسويق الإبداعي وتسويق الأداء في قطاعات مختلفة.'
-              )}
-            </p>
-          </div>
-
-          <div className="project-grid">
-            {projects.map((p, i) => (
-              <article className="project" key={p.name}>
-                <a className="project-image" href="#contact">
-                  <img src={p.img} alt={p.name} loading="lazy" />
-                  <span className="project-index">0{i + 1}</span>
-                  <span className="project-open">
-                    <ArrowUpRight />
-                  </span>
-                </a>
-
-                <div className="project-info">
-                  <div>
-                    <h3>{p.name}</h3>
-                    <span>{p.cat}</span>
-                  </div>
-                  <p>{t(p.desc, p.arDesc)}</p>
-                </div>
-              </article>
-            ))}
-          </div>
         </section>
 
         {/* CONTACT */}
