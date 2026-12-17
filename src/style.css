@@ -1695,3 +1695,57 @@ button:focus-visible {
     bottom: -45px;
   }
 }
+
+/* =================================
+   MOBILE HERO LAYOUT IMPROVEMENT
+================================= */
+
+@media (max-width: 768px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-copy .eyebrow {
+    order: 1;
+  }
+
+  .hero-copy h1 {
+    order: 2;
+    margin-bottom: 0;
+  }
+
+  .hero-copy .lead {
+    order: 3;
+    margin-bottom: 0;
+  }
+
+  .hero-visual {
+    order: 4;
+    width: 100%;
+    max-width: 390px;
+    margin: 0 auto;
+  }
+
+  .portrait-frame {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .hero-copy .actions {
+    order: 5;
+    margin-top: 0;
+  }
+
+  .hero-copy .hero-meta {
+    order: 6;
+    margin-top: 8px;
+  }
+}
