@@ -2069,3 +2069,64 @@ button:focus-visible {
     height: 380px;
   }
 }
+
+/* HERO PORTRAIT — RESTORE THE ORIGINAL PREMIUM FRAME */
+
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 500px;
+}
+
+.portrait-frame {
+  position: relative;
+  width: min(100%, 420px);
+  height: 500px;
+  overflow: hidden;
+  border-radius: 210px 210px 8px 8px;
+  border: 1px solid rgba(0, 224, 198, 0.18);
+  background: transparent;
+  box-shadow: none;
+  aspect-ratio: auto;
+}
+
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: inherit;
+  filter: none;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .hero-visual {
+    min-height: 420px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .portrait-frame {
+    width: min(88%, 340px);
+    height: 420px;
+    border-radius: 170px 170px 8px 8px;
+  }
+
+  .portrait-frame img {
+    object-position: center top;
+  }
+}
