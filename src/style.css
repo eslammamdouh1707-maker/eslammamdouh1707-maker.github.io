@@ -1749,3 +1749,116 @@ button:focus-visible {
     margin-top: 8px;
   }
 }
+
+/* =====================================
+   PREMIUM MARQUEE DESIGN
+===================================== */
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 23px 0;
+  margin: 45px 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 168, 155, 0.045),
+      rgba(13, 30, 43, 0.96),
+      rgba(0, 224, 198, 0.045)
+    );
+  border-top: 1px solid rgba(0, 224, 198, 0.13);
+  border-bottom: 1px solid rgba(0, 224, 198, 0.13);
+}
+
+.marquee::before,
+.marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, #0b121b, transparent);
+}
+
+.marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, #0b121b, transparent);
+}
+
+.marquee > div {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 42px;
+  animation: marqueePremium 32s linear infinite;
+}
+
+.marquee span {
+  display: inline-flex;
+  align-items: center;
+  gap: 38px;
+  color: rgba(225, 239, 243, 0.82);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.marquee span:hover {
+  color: #00e0c6;
+}
+
+.marquee span i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #00cdbb;
+  font-size: 15px;
+  font-style: normal;
+  text-shadow: 0 0 12px rgba(0, 224, 198, 0.45);
+}
+
+@keyframes marqueePremium {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .marquee {
+    padding: 19px 0;
+    margin: 30px 0;
+  }
+
+  .marquee > div {
+    gap: 25px;
+    animation-duration: 25s;
+  }
+
+  .marquee span {
+    gap: 23px;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+
+  .marquee span i {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee > div {
+    animation: none;
+  }
+}
