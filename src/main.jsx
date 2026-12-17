@@ -13,7 +13,6 @@ import {
   Mail,
   Phone,
   Globe2,
-  Sparkles,
   Users,
   TrendingUp,
   Eye
@@ -277,24 +276,6 @@ function App() {
             <div className="vertical-note">
               ESLAM MAMDOUH · DIGITAL GROWTH
             </div>
-          </div>
-        </section>
-
-        {/* MARQUEE */}
-        <section className="marquee">
-          <div>
-            {[
-              'STRATEGY',
-              'CREATIVITY',
-              'PERFORMANCE',
-              'GROWTH',
-              'STRATEGY',
-              'CREATIVITY',
-              'PERFORMANCE',
-              'GROWTH'
-            ].map((x, i) => (
-              <span key={i}>{x}<i>✳</i></span>
-            ))}
           </div>
         </section>
 
